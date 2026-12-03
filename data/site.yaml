@@ -22,7 +22,7 @@ since:
 
 gpg:
   key: /public.asc
-  fingerprint: ACF4 6F26 53D5 894C C074  4F8A CF91 90EF EB49 1E09
+  fingerprint: 8D6E 8E34 5F55 1AB9 A040  BFDE 98E3 F5B8 8D00 BB92
 
 nav:
   - { label: Home, href: / }
