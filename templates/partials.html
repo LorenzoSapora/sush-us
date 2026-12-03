@@ -23,10 +23,10 @@
 <dl class="skills">
 	{{- range .Current}}
 	<dt>{{.Group}}</dt>
-	<dd><ul class="tags">{{range .Items}}<li>{{.}}</li>{{end}}</ul></dd>
+	<dd><ul class="tags">{{range .Items}}<li class="{{.Class}}">{{.Name}}</li>{{end}}</ul></dd>
 	{{- end}}
 	<dt>Legacy <button type="button" class="why" popovertarget="why-legacy">why?</button></dt>
-	<dd><ul class="tags legacy">{{range .Legacy.Items}}<li>{{.}}</li>{{end}}</ul></dd>
+	<dd><ul class="tags legacy">{{range .Legacy.Items}}<li class="{{.Class}}">{{.Name}}</li>{{end}}</ul></dd>
 </dl>
 <p id="why-legacy" class="tip" popover>{{.Legacy.Why}}</p>
 {{- end}}
@@ -46,7 +46,7 @@
 		<a href="{{.URL}}">
 			<strong>{{.Name}}</strong>
 			<span>{{.Description}}</span>
-			{{with .Facts}}<small>{{.}}</small>{{end}}
+			{{with .Tags}}<small>{{range $i, $t := .}}{{if $i}} · {{end}}{{$t}}{{end}}</small>{{end}}
 		</a>
 	</li>
 	{{- end}}
@@ -87,7 +87,7 @@
 {{define "contact" -}}
 <ul class="contact">
 	{{- range .Contact}}
-	<li>{{icon .Icon}} <a href="{{.Href}}">{{or .Text .Label}}</a>{{with .Note}} <small>{{.}}</small>{{end}}</li>
+	<li class="c-{{.Icon}}">{{icon .Icon}} <a href="{{.Href}}">{{or .Text .Label}}</a>{{with .Note}} <small>{{.}}</small>{{end}}</li>
 	{{- end}}
 	<li>{{icon "fingerprint"}} <code>{{.GPG.Fingerprint}}</code></li>
 </ul>

@@ -8,6 +8,7 @@ import (
 	"html"
 	"html/template"
 	"io/fs"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -103,7 +104,7 @@ func (s *site) load() error {
 		p := &s.data.Projects[i]
 		p.URL = "https://github.com/" + s.data.Site.GitHubUser + "/" + p.Repo
 		if info, ok := s.live.Repos[p.Repo]; ok {
-			p.URL, p.Stars, p.Language = info.URL, info.Stars, info.Language
+			p.URL = info.URL
 			if p.Description == "" {
 				p.Description = info.Description
 			}
@@ -121,7 +122,7 @@ func (s *site) load() error {
 	if err != nil {
 		return err
 	}
-	s.css = minifyCSS(string(css))
+	s.css = minifyCSS(string(css) + skillCSS(s.data.Skills))
 	js, err := os.ReadFile(filepath.Join(root, "assets", "site.js"))
 	if err != nil {
 		return err
@@ -151,6 +152,48 @@ func (s *site) load() error {
 
 	s.tmpl, err = template.New("").Funcs(s.funcs()).ParseGlob(filepath.Join(root, "templates", "*.html"))
 	return err
+}
+
+// skillCSS gives each skill pill its colour, with white or dark text
+// depending on which is readable against it. Generated, rather than written
+// in style.css, so adding a skill is one line in data/skills.yaml.
+func skillCSS(sk Skills) string {
+	var b strings.Builder
+	seen := map[string]bool{}
+	all := append([]Skill{}, sk.Legacy.Items...)
+	for _, g := range sk.Current {
+		all = append(all, g.Items...)
+	}
+	for _, s := range all {
+		if s.Color == "" || seen[s.Class()] {
+			continue
+		}
+		seen[s.Class()] = true
+		// White, as on the original site, unless it falls below 3:1
+		// contrast; then dark text.
+		text := "#fff"
+		if 1.05/(luminance(s.Color)+0.05) < 3 {
+			text = "#222"
+		}
+		fmt.Fprintf(&b, ".tags .%s{background:%s;color:%s}", s.Class(), s.Color, text)
+	}
+	return b.String()
+}
+
+// luminance is the WCAG relative luminance of a #rrggbb colour.
+func luminance(hex string) float64 {
+	var c [3]int
+	fmt.Sscanf(hex, "#%02x%02x%02x", &c[0], &c[1], &c[2])
+	var l [3]float64
+	for i, v := range c {
+		x := float64(v) / 255
+		if x <= 0.03928 {
+			l[i] = x / 12.92
+		} else {
+			l[i] = math.Pow((x+0.055)/1.055, 2.4)
+		}
+	}
+	return 0.2126*l[0] + 0.7152*l[1] + 0.0722*l[2]
 }
 
 func hash(s string) string {
@@ -366,9 +409,9 @@ func (s *site) newMarkers() map[string]marker {
 		"skills": list("skills", s.data.Skills, func() string {
 			var b strings.Builder
 			for _, g := range s.data.Skills.Current {
-				fmt.Fprintf(&b, "%s: %s\n", g.Group, strings.Join(g.Items, ", "))
+				fmt.Fprintf(&b, "%s: %s\n", g.Group, skillNames(g.Items))
 			}
-			fmt.Fprintf(&b, "Legacy: %s\n", strings.Join(s.data.Skills.Legacy.Items, ", "))
+			fmt.Fprintf(&b, "Legacy: %s\n", skillNames(s.data.Skills.Legacy.Items))
 			return b.String()
 		}),
 		"clients": list("clients", s.data.Clients, func() string {
@@ -418,6 +461,14 @@ func (s *site) newMarkers() map[string]marker {
 			return h, textPosts(s.posts), err
 		},
 	}
+}
+
+func skillNames(items []Skill) string {
+	var n []string
+	for _, s := range items {
+		n = append(n, s.Name)
+	}
+	return strings.Join(n, ", ")
 }
 
 func reposPhrase(l *Live) string {

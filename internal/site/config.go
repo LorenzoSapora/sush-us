@@ -44,14 +44,46 @@ type Link struct {
 type Skills struct {
 	Current []SkillGroup `yaml:"current"`
 	Legacy  struct {
-		Why   string   `yaml:"why"`
-		Items []string `yaml:"items"`
+		Why   string  `yaml:"why"`
+		Items []Skill `yaml:"items"`
 	} `yaml:"legacy"`
 }
 
 type SkillGroup struct {
-	Group string   `yaml:"group"`
-	Items []string `yaml:"items"`
+	Group string  `yaml:"group"`
+	Items []Skill `yaml:"items"`
+}
+
+// Skill is written in YAML as `- Laravel: "#ff2d20"`, or just `- Laravel`
+// for a plain pill.
+type Skill struct {
+	Name  string
+	Color string
+}
+
+func (s *Skill) UnmarshalYAML(n *yaml.Node) error {
+	switch {
+	case n.Kind == yaml.ScalarNode:
+		s.Name = n.Value
+	case n.Kind == yaml.MappingNode && len(n.Content) == 2:
+		s.Name, s.Color = n.Content[0].Value, n.Content[1].Value
+	default:
+		return fmt.Errorf("line %d: a skill is `Name` or `Name: \"#colour\"`", n.Line)
+	}
+	return nil
+}
+
+// Class is the CSS class that carries the skill's colour.
+func (s Skill) Class() string { return "t-" + slug(s.Name) }
+
+func slug(s string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(s) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
 }
 
 // Client is one entry of data/clients.yaml; Logo names assets/clients/<logo>.svg.
@@ -68,20 +100,6 @@ type Project struct {
 	Description string   `yaml:"description"`
 	Tags        []string `yaml:"tags"`
 	URL         string   `yaml:"-"`
-	Stars       int      `yaml:"-"`
-	Language    string   `yaml:"-"`
-}
-
-// Facts is the small print under a project card: language, stars, tags.
-func (p Project) Facts() string {
-	var f []string
-	if p.Language != "" {
-		f = append(f, p.Language)
-	}
-	if p.Stars > 0 {
-		f = append(f, fmt.Sprintf("★ %d", p.Stars))
-	}
-	return strings.Join(append(f, p.Tags...), " · ")
 }
 
 // Mirror is one entry of data/mirrors.yaml.

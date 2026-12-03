@@ -37,8 +37,6 @@ type Day struct {
 type RepoInfo struct {
 	URL         string `json:"url"`
 	Description string `json:"description"`
-	Stars       int    `json:"stars"`
-	Language    string `json:"language"`
 }
 
 func cachePath(root string) string { return filepath.Join(root, ".cache", "live.json") }
@@ -103,7 +101,7 @@ func fetchGitHub(ctx context.Context, d *Data, live *Live) error {
 			weeks { contributionDays { date contributionCount contributionLevel } } } }
 	}`, d.Site.GitHubUser)
 	for i, p := range d.Projects {
-		fmt.Fprintf(&q, "\n\tr%d: repository(owner: %q, name: %q) { url description stargazerCount primaryLanguage { name } }",
+		fmt.Fprintf(&q, "\n\tr%d: repository(owner: %q, name: %q) { url description }",
 			i, d.Site.GitHubUser, p.Repo)
 	}
 	q.WriteString("\n}")
@@ -157,20 +155,14 @@ func fetchGitHub(ctx context.Context, d *Data, live *Live) error {
 	json.Unmarshal(raw["data"], &data)
 	for i, p := range d.Projects {
 		var r struct {
-			URL             string
-			Description     string
-			StargazerCount  int
-			PrimaryLanguage *struct{ Name string }
+			URL         string
+			Description string
 		}
 		if json.Unmarshal(data[fmt.Sprintf("r%d", i)], &r) != nil || r.URL == "" {
 			log.Printf("github: project %q not found", p.Repo)
 			continue
 		}
-		info := RepoInfo{URL: r.URL, Description: r.Description, Stars: r.StargazerCount}
-		if r.PrimaryLanguage != nil {
-			info.Language = r.PrimaryLanguage.Name
-		}
-		live.Repos[p.Repo] = info
+		live.Repos[p.Repo] = RepoInfo{URL: r.URL, Description: r.Description}
 	}
 	return nil
 }

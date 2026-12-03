@@ -1,17 +1,60 @@
 # The About page's skills. "current" is what I'd reach for today;
 # "legacy" is what I've shipped real work with but haven't touched in years.
+# Each item is `Name: "#colour"`: the pill's background. Text colour is chosen
+# automatically for contrast. Leave the colour off for a plain pill.
 
 current:
   - group: Backend
-    items: [Laravel, PHP, Livewire, Octane, Horizon, Scout, MySQL, Redis, Meilisearch]
+    items:
+      - Laravel: "#FF2D20"
+      - PHP: "#8893BD"
+      - Livewire: "#FB70A9"
+      - Octane: "#F0533F"
+      - Horizon: "#405263"
+      - Scout: "#F55247"
+      - MySQL: "#00758F"
+      - Redis: "#DC382D"
+      - Meilisearch: "#FF5CAA"
   - group: Frontend
-    items: [Flux, Tailwind CSS, Alpine.js, Vite, Vue, HTML, CSS]
+    items:
+      - Flux: "#7C3AED"
+      - Tailwind CSS: "#38BDF8"
+      - Alpine.js: "#77C1D2"
+      - Vite: "#646CFF"
+      - Vue: "#42B883"
+      - HTML: "#E15030"
+      - CSS: "#2B98F0"
   - group: Ops & tooling
-    items: [Go, Python, Docker, Nginx, Debian, Cloudflare, AWS, Ploi, Nightwatch, Bash]
+    items:
+      - Go: "#37BBAF"
+      - Python: "#3A76A6"
+      - Docker: "#1071B4"
+      - Nginx: "#1AA255"
+      - Debian: "#D51253"
+      - Cloudflare: "#F38020"
+      - AWS: "#F69731"
+      - Ploi: "#4F46E5"
+      - Nightwatch: "#5B21B6"
+      - Bash: "#222222"
 
 legacy:
   why: >-
     Tools I've used to ship real work, but haven't reached for in years.
     They stay on the list because they're part of the story: most of what
     I know about doing things well, I learned doing them badly with these first.
-  items: [Magento, WordPress, Ruby, Jekyll, Puppet, Ansible, Travis CI, Kubernetes, iOS, Android, Photoshop, Illustrator, InDesign, QuarkXPress, Flash]
+  items:
+    - Magento: "#EE672F"
+    - WordPress: "#21759B"
+    - Ruby: "#CC342D"
+    - Jekyll: "#CC0000"
+    - Puppet: "#FDAD33"
+    - Ansible: "#000000"
+    - Travis CI: "#CB3030"
+    - Kubernetes: "#3E72E8"
+    - iOS: "#555555"
+    - Android: "#3DDC84"
+    - Photoshop: "#22C9FC"
+    - Illustrator: "#FD7C23"
+    - InDesign: "#FC4494"
+    - QuarkXPress: "#87C961"
+    - Flash: "#DD2334"
