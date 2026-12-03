@@ -1,0 +1,12 @@
+# Hello, robot. Everything here is public; help yourself.
+# Humans: see /humans.txt. Language models: see /llms.txt.
+
+User-agent: *
+Disallow: /brig/
+Disallow: /deck/
+Disallow: /escape-hatch/
+Disallow: /glados/
+
+# The cake is a lie.
+
+Sitemap: https://sush.us/sitemap.xml

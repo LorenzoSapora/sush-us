@@ -1,0 +1,21 @@
+# Where this repository lives. The first is canonical; the rest are pushed
+# to by .github/workflows/mirror.yml. "Last updated" comes from each host's API.
+- name: GitHub
+  canonical: true
+  url: https://github.com/LorenzoSapora/sush-us
+  profile: https://github.com/LorenzoSapora
+  api: github
+  id: LorenzoSapora/sush-us
+  icon: github
+- name: GitLab
+  url: https://gitlab.com/LorenzoSapora/sush-us
+  profile: https://gitlab.com/LorenzoSapora
+  api: gitlab
+  id: LorenzoSapora/sush-us
+  icon: gitlab
+- name: Bitbucket
+  url: https://bitbucket.org/lorenzosapora/sush-us
+  profile: https://bitbucket.org/lorenzosapora
+  api: bitbucket
+  id: lorenzosapora/sush-us
+  icon: bitbucket

@@ -1,0 +1,184 @@
+/*
+ * sush.us: one stylesheet, minified and inlined into every page.
+ *
+ * Light and dark come from light-dark(): the page follows the OS through
+ * color-scheme, and the theme button only flips color-scheme on <html>.
+ * The minifier in internal/site/build.go is tiny: keep strings in content:
+ * free of commas, colons, semicolons, braces and ">".
+ */
+
+:root {
+	color-scheme: light dark;
+	--brand: #6f5499;
+	--bg: light-dark(#fff, #131116);
+	--fg: light-dark(#222, #e7e4ec);
+	--muted: light-dark(#6b6b6b, #9d97a8);
+	--faint: light-dark(#ececec, #27232d);
+	--accent: light-dark(#c5bad6, #8f7bb3);
+	--line: light-dark(rgb(111 84 153 / .4), rgb(165 140 205 / .45));
+	--hover: light-dark(rgb(111 84 153 / .1), rgb(165 140 205 / .14));
+	--heat: light-dark(#6f5499, #b39ddb);
+	--code: light-dark(#b3352a, #ff8f80);
+	--code-bg: light-dark(rgb(218 73 57 / .08), rgb(255 143 128 / .1));
+	--bar: light-dark(#6f5499, #2a2235);
+	--bar-fg: #ece6f4;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+*, *::before, *::after { box-sizing: border-box }
+
+html {
+	background: var(--bg);
+	color: var(--fg);
+	font: 17px/1.75 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	text-size-adjust: 100%;
+	-webkit-text-size-adjust: 100%;
+}
+body { margin: 0 }
+.wrap { width: min(900px, 100% - 3rem); margin-inline: auto }
+::selection { background: var(--brand); color: #fff }
+
+/* Navigation bar */
+
+.bar { background: var(--bar) }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-block: .5rem }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem }
+.icons { display: flex; align-items: center; gap: 1.1rem }
+.bar a, .bar button { color: var(--bar-fg); background: none; border: 0; padding: 0; font: inherit; cursor: pointer }
+.bar a:hover, .bar button:hover, .bar [aria-current] { color: #fff; background: none }
+.bar [aria-current] { box-shadow: inset 0 -2px #fff }
+.icons svg { display: block; width: 15px; height: 15px; fill: currentColor }
+
+/* Page header */
+
+header { padding-block: 5rem 2.5rem }
+h1 { margin: 0; font-size: 2em; font-weight: 400; line-height: 1.3 }
+h1::before { content: "# "; color: var(--accent) }
+.sub { margin: .25rem 0 0; color: var(--muted); font-size: 1.2em; font-style: italic }
+.sub::before { content: "// "; color: var(--accent); font-style: normal }
+
+/* Text */
+
+a { color: inherit; text-decoration: none; border-bottom: 3px solid var(--line); transition: background .2s }
+a:hover { background: var(--hover) }
+:focus-visible { outline: 2px solid var(--heat); outline-offset: 2px }
+main { min-height: 40vh }
+h2 { margin: 3.5rem 0 1rem; font-size: 1.3em; font-weight: 600 }
+h3 { margin: 2rem 0 .5rem; font-size: 1.05em; font-weight: 600 }
+p, ul, ol, dl, pre, table, figure, blockquote { margin: 0 0 1.25rem }
+img, video { max-width: 100%; height: auto }
+small, time, .meta { color: var(--muted) }
+hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--faint) }
+blockquote { padding: .25rem 0 .25rem 1rem; border-left: 3px solid var(--heat); color: var(--muted) }
+code { padding: .15em .4em; border-radius: 3px; color: var(--code); background: var(--code-bg); font: .85em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
+pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--faint); border-radius: 4px; line-height: 1.5 }
+pre code { padding: 0; color: inherit; background: none }
+table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .9em }
+th, td { padding: .3rem 1rem .3rem 0; border-bottom: 1px solid var(--faint); text-align: left; white-space: nowrap }
+
+/* Lists of posts */
+
+.posts { padding: 0; list-style: none }
+.posts li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .2rem }
+.posts time { flex: none; font-size: .8em; font-variant-numeric: tabular-nums }
+
+/* A single post */
+
+article { margin-bottom: 3rem }
+.meta { margin-bottom: 4rem; font-size: .85em }
+.pager { display: flex; justify-content: space-between; gap: 1rem }
+.pager a { max-width: 48%; padding: .75rem 1.25rem; border: 1px solid var(--line) }
+.pager span { display: block; color: var(--muted); font-size: .7em; letter-spacing: .06em; text-transform: uppercase }
+.pager [rel=next] { margin-left: auto; text-align: right }
+.video svg { width: .75em; height: .75em; fill: currentColor }
+
+/* Cards: projects and mirrors */
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; padding: 0; list-style: none }
+.cards a { display: flex; flex-direction: column; gap: .25rem; height: 100%; padding: 1.25rem; border: 1px solid var(--faint); border-radius: 6px }
+.cards a:hover { border-color: var(--line); background: none }
+.cards span { font-size: .9em }
+.cards small { margin-top: auto; font-size: .8em }
+.cards svg { width: 1em; height: 1em; vertical-align: -.125em; fill: currentColor }
+
+/* About: skills, and the "why?" popover (no JavaScript, just popover) */
+
+.skills dt { margin-top: 1.25rem; font-weight: 600 }
+.skills dd { margin: .4rem 0 0 }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none }
+.tags li { padding: 0 .65rem; border: 1px solid var(--line); border-radius: 1em; font-size: .8em }
+.tags.legacy li { border-style: dashed; color: var(--muted) }
+.why { margin-left: .35rem; padding: 0; border: 0; border-bottom: 1px dotted; background: none; color: var(--muted); font: inherit; font-size: .75em; font-weight: 400; cursor: help; anchor-name: --why }
+.tip { max-width: min(24rem, 100vw - 2rem); padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); box-shadow: 0 8px 24px rgb(0 0 0 / .18); font-size: .9em }
+@supports (anchor-name: --a) {
+	.tip { position-anchor: --why; inset: auto; top: anchor(bottom); left: anchor(left); margin: .5rem 0 0; position-try-fallbacks: flip-inline }
+}
+
+/* Portfolio: client wall, one colour so it sits quietly in either theme */
+
+.clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); align-items: center; gap: 2rem 2.5rem; padding: 0; list-style: none; color: var(--muted) }
+.clients li { display: flex; justify-content: center; transition: color .2s }
+.clients li:hover { color: var(--fg) }
+.clients a { border: 0 }
+.clients a:hover { background: none }
+.clients svg { display: block; width: 100%; max-width: 150px; height: 60px }
+.clients svg * { fill: currentColor }
+.clients svg [fill="#FFFFFF" i], .clients svg [fill="#FFF" i] { fill: var(--bg) }
+
+/* Contact */
+
+.contact { padding: 0; list-style: none }
+.contact li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-bottom: .6rem }
+.contact svg { flex: none; width: 1.1em; height: 1.1em; fill: var(--heat) }
+
+/* Git: contribution calendar */
+
+.calendar { overflow-x: auto }
+.calendar svg { display: block; width: 100%; min-width: 640px; height: auto; fill: var(--muted); font-size: 9px }
+.calendar rect { width: 10px; height: 10px; rx: 2px }
+.calendar i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle }
+figcaption { color: var(--muted); font-size: .8em }
+.l0 { fill: var(--faint); background: var(--faint) }
+.l1 { fill: color-mix(in srgb, var(--heat) 30%, var(--bg)); background: color-mix(in srgb, var(--heat) 30%, var(--bg)) }
+.l2 { fill: color-mix(in srgb, var(--heat) 55%, var(--bg)); background: color-mix(in srgb, var(--heat) 55%, var(--bg)) }
+.l3 { fill: color-mix(in srgb, var(--heat) 80%, var(--bg)); background: color-mix(in srgb, var(--heat) 80%, var(--bg)) }
+.l4 { fill: var(--heat); background: var(--heat) }
+
+/* Error pages */
+
+.jelly { margin: 0 0 2rem; padding: 0; border: 0; color: var(--accent); font-size: 1.1em; line-height: 1.25 }
+
+/* Footer */
+
+footer { padding-block: 4rem 3rem; color: var(--muted); font-size: .85em }
+footer p { margin: 0 0 .25rem }
+
+/* Stroked icons (mail) */
+
+svg[fill=none] { fill: none; stroke: currentColor }
+.contact svg[fill=none] { fill: none; stroke: var(--heat) }
+
+@media (max-width: 560px) {
+	html { font-size: 16px }
+	header { padding-block: 3rem 1.5rem }
+	.bar .wrap { justify-content: center }
+	.links { justify-content: center; gap: 0 1rem }
+	.posts li { flex-direction: column; gap: 0; padding-block: .4rem }
+	.pager { flex-direction: column }
+	.pager a { max-width: none }
+	.pager [rel=next] { margin-left: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition: none !important }
+}
+
+@media print {
+	.bar, .pager, #theme, .stats { display: none }
+	html { background: #fff; color: #000; font-size: 11pt }
+	header { padding-block: 0 1rem }
+	a { border: 0 }
+	main a[href^="http"]::after { content: " (" attr(href) ")"; color: #555; font-size: .8em }
+	footer::after { display: block; margin-top: 1rem; content: "Printed from sush.us. Paper - the original offline mode. Thanks for keeping it."; font-style: italic }
+}

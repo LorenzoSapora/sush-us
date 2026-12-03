@@ -1,0 +1,17 @@
+# The About page's skills. "current" is what I'd reach for today;
+# "legacy" is what I've shipped real work with but haven't touched in years.
+
+current:
+  - group: Backend
+    items: [Laravel, PHP, Livewire, Octane, Horizon, Scout, MySQL, Redis, Meilisearch]
+  - group: Frontend
+    items: [Flux, Tailwind CSS, Alpine.js, Vite, Vue, HTML, CSS]
+  - group: Ops & tooling
+    items: [Go, Python, Docker, Nginx, Debian, Cloudflare, AWS, Ploi, Nightwatch, Bash]
+
+legacy:
+  why: >-
+    Tools I've used to ship real work, but haven't reached for in years.
+    They stay on the list because they're part of the story: most of what
+    I know about doing things well, I learned doing them badly with these first.
+  items: [Magento, WordPress, Ruby, Jekyll, Puppet, Ansible, Travis CI, Kubernetes, iOS, Android, Photoshop, Illustrator, InDesign, QuarkXPress, Flash]

@@ -1,0 +1,15 @@
+# Client wall on the Portfolio page. logo = assets/clients/<logo>.svg.
+- { name: Evolve PR, logo: evolve, url: "https://www.evolve-pr.com/" }
+- { name: Terminals.io, logo: terminals, url: "https://www.terminals.io/" }
+- { name: Caterite, logo: caterite }
+- { name: Devon County Council, logo: devon-cc }
+- { name: Detox, logo: detox }
+- { name: Version 22, logo: version22 }
+- { name: Odell, logo: odell }
+- { name: Quick Thinking, logo: quickthinking }
+- { name: Gymshark, logo: gymshark }
+- { name: Unilever, logo: unilever }
+- { name: Yorkshire Water, logo: yorkshirewater }
+- { name: Good Food, logo: goodfood }
+- { name: TT Ride, logo: ttride }
+- { name: Goodness, logo: goodness }

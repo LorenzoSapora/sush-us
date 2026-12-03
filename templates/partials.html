@@ -1,0 +1,109 @@
+{{/* Partials rendered in place of <!--@name--> markers in content. */}}
+
+{{define "postlist" -}}
+<ol class="posts">
+	{{- range .}}
+	<li><a href="{{.URL}}">{{.Title}}</a> <time datetime="{{isodate .Date}}">{{.Date.Format "Jan 2, 2006"}}</time></li>
+	{{- end}}
+</ol>
+{{- end}}
+
+{{define "archive" -}}
+{{range .}}
+<h2 id="y{{.Year}}">{{.Year}}</h2>
+<ol class="posts">
+	{{- range .Posts}}
+	<li><a href="{{.URL}}">{{.Title}}</a> <time datetime="{{isodate .Date}}">{{day .Date}}</time></li>
+	{{- end}}
+</ol>
+{{- end}}
+{{- end}}
+
+{{define "skills" -}}
+<dl class="skills">
+	{{- range .Current}}
+	<dt>{{.Group}}</dt>
+	<dd><ul class="tags">{{range .Items}}<li>{{.}}</li>{{end}}</ul></dd>
+	{{- end}}
+	<dt>Legacy <button type="button" class="why" popovertarget="why-legacy">why?</button></dt>
+	<dd><ul class="tags legacy">{{range .Legacy.Items}}<li>{{.}}</li>{{end}}</ul></dd>
+</dl>
+<p id="why-legacy" class="tip" popover>{{.Legacy.Why}}</p>
+{{- end}}
+
+{{define "clients" -}}
+<ul class="clients">
+	{{- range .}}
+	<li>{{if .URL}}<a href="{{.URL}}" title="{{.Name}}">{{logo .Logo .Name}}</a>{{else}}{{logo .Logo .Name}}{{end}}</li>
+	{{- end}}
+</ul>
+{{- end}}
+
+{{define "projects" -}}
+<ul class="cards">
+	{{- range .}}
+	<li>
+		<a href="{{.URL}}">
+			<strong>{{.Name}}</strong>
+			<span>{{.Description}}</span>
+			{{with .Facts}}<small>{{.}}</small>{{end}}
+		</a>
+	</li>
+	{{- end}}
+</ul>
+{{- end}}
+
+{{define "mirrors" -}}
+<ul class="cards mirrors">
+	{{- range .}}
+	<li>
+		<a href="{{.URL}}">
+			<strong>{{icon .Icon}} {{.Name}}</strong>
+			<span>{{if .Canonical}}Canonical. Pull requests and issues live here.{{else}}Mirror, pushed on every change.{{end}}</span>
+			<small>{{with mirrorDate .Name}}Last updated <time datetime="{{.}}">{{.}}</time>{{else}}&nbsp;{{end}}</small>
+		</a>
+	</li>
+	{{- end}}
+</ul>
+{{- end}}
+
+{{define "calendar" -}}
+<figure class="calendar">
+	<svg viewBox="0 0 {{.Width}} {{.Height}}" role="img" aria-label="{{.Total}} contributions on GitHub in the last year">
+		{{- range .Months}}
+		<text x="{{.X}}" y="9">{{.Name}}</text>
+		{{- end}}
+		<text x="0" y="{{.DayY 1}}">Mon</text>
+		<text x="0" y="{{.DayY 3}}">Wed</text>
+		<text x="0" y="{{.DayY 5}}">Fri</text>
+		{{- range .Cells}}
+		<rect x="{{.X}}" y="{{.Y}}" class="l{{.Level}}"><title>{{.Count}} on {{.Date}}</title></rect>
+		{{- end}}
+	</svg>
+	<figcaption>{{.Total}} contributions on GitHub in the last year. Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> more.</figcaption>
+</figure>
+{{- end}}
+
+{{define "contact" -}}
+<ul class="contact">
+	{{- range .Contact}}
+	<li>{{icon .Icon}} <a href="{{.Href}}">{{or .Text .Label}}</a>{{with .Note}} <small>{{.}}</small>{{end}}</li>
+	{{- end}}
+	<li>{{icon "fingerprint"}} <code>{{.GPG.Fingerprint}}</code></li>
+</ul>
+{{- end}}
+
+{{define "sitemap" -}}
+<h2>Pages</h2>
+<ul>
+	{{- range .Pages}}
+	<li><a href="{{.URL}}">{{.Title}}</a> <small>{{.URL}}</small></li>
+	{{- end}}
+</ul>
+<h2>Log</h2>
+{{template "postlist" .Posts}}
+{{- end}}
+
+{{define "youtube" -}}
+<p class="video"><a href="{{.}}">{{icon "play"}} Watch on YouTube</a> <small>(linked, not embedded: no third-party requests on this site)</small></p>
+{{- end}}

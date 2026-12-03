@@ -1,0 +1,79 @@
+{{define "base" -}}
+<!DOCTYPE html>
+{{.Banner}}
+<html lang="en"{{with .Page.Status}} data-status="{{.}}"{{end}}>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Security-Policy" {{.CSP}}>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{if eq .Page.URL "/"}}{{.Site.Title}}{{else}}{{.Page.Title}} · {{.Site.Title}}{{end}}</title>
+	<meta name="description" content="{{or .Page.Description .Site.Description}}">
+	<meta name="author" content="{{.Site.Author}}">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#6f5499" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#2a2235" media="(prefers-color-scheme: dark)">
+	{{- if .Page.Status}}
+	<meta name="robots" content="noindex">
+	{{- else}}
+	<link rel="canonical" href="{{.Canonical}}">
+	<meta property="og:type" content="{{if .Page.IsPost}}article{{else}}website{{end}}">
+	<meta property="og:site_name" content="{{.Site.Title}}">
+	<meta property="og:title" content="{{.Page.Title}}">
+	<meta property="og:description" content="{{or .Page.Description .Site.Description}}">
+	<meta property="og:url" content="{{.Canonical}}">
+	{{- end}}
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="alternate icon" href="/favicon.png" type="image/png">
+	<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{.Site.Title}}">
+	<link rel="author" href="/humans.txt">
+	<style>{{.CSS}}</style>
+	<script>{{.JS}}</script>
+</head>
+<body>
+	<nav class="bar" aria-label="Main">
+		<div class="wrap">
+			<div class="links">
+				{{- range .Site.Nav}}
+				<a href="{{.Href}}"{{if active $.Page .Href}} aria-current="page"{{end}}>{{.Label}}</a>
+				{{- end}}
+			</div>
+			<div class="icons">
+				{{- range .Site.Social}}
+				<a href="{{.Href}}" title="{{.Label}}" aria-label="{{.Label}}">{{icon .Icon}}</a>
+				{{- end}}
+				<button id="theme" type="button" title="Light or dark" aria-label="Switch between light and dark" hidden>{{icon "theme"}}</button>
+			</div>
+		</div>
+	</nav>
+	<header class="wrap">
+		<h1>{{.Page.Title}}</h1>
+		{{- with .Page.Subtitle}}
+		<p class="sub">{{.}}</p>
+		{{- end}}
+	</header>
+	<main class="wrap">
+		{{- if .Page.IsPost}}
+		<article>
+{{.Page.HTML}}
+		</article>
+		<p class="meta">Posted on the <time datetime="{{isodate .Page.Date}}">{{longdate .Page.Date}}</time>{{with .Page.HatTip}}<br>{{safe .}}{{end}}</p>
+		<nav class="pager" aria-label="More posts">
+			{{- with .Page.Prev}}
+			<a rel="prev" href="{{.URL}}"><span>Older</span>{{.Title}}</a>
+			{{- end}}
+			{{- with .Page.Next}}
+			<a rel="next" href="{{.URL}}"><span>Newer</span>{{.Title}}</a>
+			{{- end}}
+		</nav>
+		{{- else}}
+{{.Page.HTML}}
+		{{- end}}
+	</main>
+	<footer class="wrap">
+		<p>&copy; 2010–{{year}} {{.Site.Author}} · <a href="{{.Edit}}">Edit this page</a></p>
+		<p class="stats">This page: {{.Weight}} · 0 trackers · 0 cookies · built <time datetime="{{isodate .Built}}">{{since .Built}}</time>
+			{{- with .Commit}} from <a href="{{$.Site.Repo}}/commit/{{.}}">{{.}}</a>{{end}}</p>
+	</footer>
+</body>
+</html>
+{{end}}
