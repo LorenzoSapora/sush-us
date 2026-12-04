@@ -36,8 +36,8 @@ with `status: 404`). Pages take the same front matter as posts, minus `date`.
 |---|---|
 | `data/site.yaml` | Title, author, nav, social icons, contact list, PGP key, start years for `<!--@since-->` |
 | `data/skills.yaml` | About → Skills. `current` groups, plus `legacy` with its "why?" text |
-| `data/clients.yaml` | Portfolio logo wall. Add `assets/clients/<logo>.svg` (single colour works best) |
-| `data/projects.yaml` | Portfolio cards. Only `repo:` is required; description, stars and language come from GitHub |
+| `data/clients.yaml` | Portfolio logo wall. Add `assets/clients/<logo>.svg`; logos keep their colours, and black parts turn light in dark mode |
+| `data/projects.yaml` | Portfolio cards. Only `repo:` is required; a blank description is filled in from GitHub |
 | `data/mirrors.yaml` | /git/ mirror cards, and where each "last updated" date comes from |
 
 ## Markers

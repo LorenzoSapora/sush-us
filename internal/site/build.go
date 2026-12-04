@@ -473,7 +473,7 @@ func skillNames(items []Skill) string {
 
 func reposPhrase(l *Live) string {
 	switch {
-	case l.Total > 0:
+	case l.Total > l.Public: // equal means the token can't see private repos
 		return fmt.Sprintf("%s repositories, %s of them public", commas(l.Total), commas(l.Public))
 	case l.Public > 0:
 		return fmt.Sprintf("%s public repositories", commas(l.Public))

@@ -9,7 +9,7 @@
 2. **Load content**: `content/pages/*.md` and `content/log/*.md`: YAML front
    matter plus a markdown body (`content.go`). Drafts are skipped unless `-drafts`.
 3. **Load live data** (`github.go`): one GitHub GraphQL query for repo counts,
-   the contribution calendar, and the curated projects' stars and languages,
+   the contribution calendar, and the curated projects' URLs and descriptions,
    plus each mirror's "last updated" from the GitLab/Bitbucket APIs. The result
    is cached in `.cache/live.json`. If the network or a token is missing, the
    cache is used instead, so **a failed fetch can never turn a number into 0**.

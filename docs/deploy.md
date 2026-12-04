@@ -31,7 +31,8 @@ The deploy script uses `/usr/local/go/bin` directly, so no PATH changes are need
 Create a **fine-grained personal access token** on GitHub (Settings → Developer
 settings → Fine-grained tokens):
 
-- Repository access: **All repositories** (so the private repo count is included)
+- Repository access: **All repositories** (so the private repo count is included;
+  if the site says "N public repositories" with no total, the token can't see them)
 - Permissions: **Metadata: read-only** (the default; nothing else)
 - Expiry: a year, with a calendar reminder
 
