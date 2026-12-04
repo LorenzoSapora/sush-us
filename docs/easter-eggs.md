@@ -15,7 +15,7 @@ truth about how the site is made.
 | **Favicon** | An SVG that changes colour with the OS theme, without any script. |
 | **Print** | Navigation drops away, links show their URLs, and the last line thanks you for using paper. |
 | **About → "why?"** | The legacy skills explanation is an HTML `popover`, anchored with CSS anchor positioning. No JavaScript. |
-| **Well-knowns** | `/.well-known/security.txt` (RFC 9116), `/humans.txt`, `/llms.txt`, `/manifest.txt`, `/now/`. |
+| **Well-knowns** | `/.well-known/security.txt` (RFC 9116), `/humans.txt`, `/llms.txt`, `/manifest.txt`. |
 | **CSP** | A strict, hash-based Content-Security-Policy. The about page says so; view source proves it. |
 
 ## Considered and dropped
