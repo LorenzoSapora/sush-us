@@ -25,7 +25,7 @@ func TestBuild(t *testing.T) {
 	urls := []string{
 		"/", "/about/", "/contact/", "/portfolio/", "/log/", "/git/", "/now/",
 		"/sitemap.html", "/sitemap.xml", "/feed.xml", "/humans.txt", "/robots.txt",
-		"/security.txt", "/.well-known/security.txt", "/keybase.txt", "/public.asc",
+		"/security.txt", "/.well-known/security.txt", "/public.asc",
 		"/favicon.png", "/favicon.svg", "/llms.txt", "/manifest.txt",
 		"/err/404.html", "/err/50x.html",
 		"/log/nginx-and-logrotate/", "/log/star-trek-chronological/", "/log/value-for-value/",
