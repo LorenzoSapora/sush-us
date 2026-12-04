@@ -65,7 +65,7 @@ h1::before { content: "# "; color: var(--accent) }
 
 /* Text */
 
-a { color: inherit; text-decoration: underline 3px var(--line); text-underline-offset: 1px; text-decoration-skip-ink: auto; transition: background .2s }
+a { color: inherit; text-decoration: underline 3px var(--line); text-underline-offset: .15em; text-decoration-skip-ink: auto; transition: background .2s }
 a:hover { background: var(--hover) }
 :focus-visible { outline: 2px solid var(--heat); outline-offset: 2px }
 main { min-height: 40vh }
