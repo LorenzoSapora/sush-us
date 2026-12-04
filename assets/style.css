@@ -1,0 +1,193 @@
+/*
+ * sush.us: one stylesheet, minified and inlined into every page.
+ *
+ * Light and dark come from light-dark(): the page follows the OS through
+ * color-scheme, and the theme button only flips color-scheme on <html>.
+ * The minifier in internal/site/build.go is tiny: keep strings in content:
+ * free of commas, colons, semicolons, braces and ">".
+ */
+
+:root {
+	color-scheme: light dark;
+	--brand: #6f5499;
+	--bg: light-dark(#fff, #131116);
+	--fg: light-dark(#222, #e7e4ec);
+	--muted: light-dark(#6b6b6b, #9d97a8);
+	--subtle: light-dark(#828282, #8a8494);
+	--faint: light-dark(#ececec, #27232d);
+	--accent: light-dark(#c5bad6, #8f7bb3);
+	--line: light-dark(rgb(111 84 153 / .4), rgb(165 140 205 / .45));
+	--hover: light-dark(rgb(111 84 153 / .1), rgb(165 140 205 / .14));
+	--heat: light-dark(#6f5499, #b39ddb);
+	--code: light-dark(#b3352a, #ff8f80);
+	--code-bg: light-dark(rgb(218 73 57 / .08), rgb(255 143 128 / .1));
+	--bar: light-dark(#6f5499, #2a2235);
+	--bar-fg: #c5bad6;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+*, *::before, *::after { box-sizing: border-box }
+
+html {
+	background: var(--bg);
+	color: var(--fg);
+	font: 17px/1.8 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	text-size-adjust: 100%;
+	-webkit-text-size-adjust: 100%;
+}
+body { margin: 0 }
+.wrap { width: min(900px, 100% - 3rem); margin-inline: auto }
+::selection { background: var(--brand); color: #fff }
+
+/* Navigation bar */
+
+.bar { background: var(--bar) }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; column-gap: 1.5rem }
+.links, .icons { display: flex; flex-wrap: wrap; column-gap: 24px }
+.icons { column-gap: 18px }
+.bar a, .bar button { display: flex; align-items: center; padding: 8px 0; border: 0; background: none; color: var(--bar-fg); font: inherit; font-size: 16px; text-decoration: none; cursor: pointer; transition: color .2s, background .2s }
+.bar a:hover, .bar button:hover { color: #fff; background: none }
+/* The current page: a solid tab cut down into the page. For a white bar on
+   the nav's bottom edge instead, swap these two rules for:
+   .bar [aria-current] { color: #fff; box-shadow: inset 0 -3px #fff } */
+.bar [aria-current] { margin-inline: -12px; padding-inline: 12px; background: var(--bg); color: var(--fg) }
+.bar [aria-current]:hover { background: var(--bg); color: var(--fg) }
+.icons svg { display: block; width: 15px; height: 15px; fill: currentColor }
+
+/* Page header */
+
+header { padding-block: 86px }
+h1 { margin: 0; font-size: 32px; font-weight: 400; line-height: 1.3 }
+h1::before { content: "# "; color: var(--accent) }
+.sub { margin: 0; color: var(--subtle); font-size: 19px; font-style: italic }
+.sub::before { content: "// "; color: light-dark(#ccc, #4a4452); font-style: normal }
+
+/* Text */
+
+a { color: inherit; text-decoration: underline 3px var(--line); text-underline-offset: .15em; text-decoration-skip-ink: auto; transition: background .2s }
+a:hover { background: var(--hover) }
+:focus-visible { outline: 2px solid var(--heat); outline-offset: 2px }
+main { min-height: 40vh }
+h2 { margin: 86px 0 1.25rem; font-size: 1.3em; font-weight: 600 }
+h3 { margin: 2.5rem 0 .75rem; font-size: 1.05em; font-weight: 600 }
+p, ul, ol, dl, pre, table, figure, blockquote { margin: 0 0 1.5rem }
+img, video { max-width: 100%; height: auto }
+small, time, .meta { color: var(--muted) }
+hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--faint) }
+blockquote { padding: .25rem 0 .25rem 1rem; border-left: 3px solid var(--heat); color: var(--muted) }
+code { padding: .15em .4em; border-radius: 3px; color: var(--code); background: var(--code-bg); font: .85em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
+pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--faint); border-radius: 4px; line-height: 1.5 }
+pre code { padding: 0; color: inherit; background: none }
+table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .9em }
+th, td { padding: .3rem 1rem .3rem 0; border-bottom: 1px solid var(--faint); text-align: left; white-space: nowrap }
+
+/* Lists of posts */
+
+.posts { padding: 0; list-style: none }
+.posts li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .2rem }
+.posts time { flex: none; font-size: .8em; font-variant-numeric: tabular-nums }
+
+/* A single post */
+
+article { margin-bottom: 3rem }
+.meta { margin-bottom: 86px; font-size: .85em }
+.pager { display: flex; justify-content: space-between; gap: 1rem }
+.pager a { max-width: 48%; padding: 16px 24px; border: 1px solid var(--line); text-decoration: none }
+.pager span { display: block; color: var(--muted); font-size: .7em; letter-spacing: .06em; text-transform: uppercase }
+.pager [rel=next] { margin-left: auto; text-align: right }
+.video svg { width: .75em; height: .75em; fill: currentColor }
+
+/* Cards: projects and mirrors */
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; padding: 0; list-style: none }
+.cards a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 24px; border: 1px solid var(--faint); border-radius: 5px; text-decoration: none }
+.cards a:hover { border-color: var(--line); background: none }
+.cards span { font-size: .9em }
+.cards small { margin-top: auto; font-size: .8em }
+.cards svg { width: 1em; height: 1em; vertical-align: -.125em; fill: currentColor }
+
+/* About: skills, and the "why?" popover (no JavaScript, just popover) */
+
+.skills dt { margin-top: 1.75rem; font-weight: 600 }
+.skills dd { margin: .5rem 0 0 }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none }
+.tags li { padding: 0 9px; border-radius: 1em; background: var(--faint); font-size: .8em }
+.tags.legacy li { opacity: .6; filter: saturate(.5) }
+.why { margin-left: .5rem; padding: 0; border: 0; border-bottom: 1px dotted; background: none; color: var(--muted); font: inherit; font-size: .75em; font-weight: 400; cursor: help; anchor-name: --why }
+.tip { max-width: min(24rem, 100vw - 2rem); padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); box-shadow: 0 8px 24px rgb(0 0 0 / .18); font-size: .9em }
+@supports (anchor-name: --a) {
+	.tip { position-anchor: --why; inset: auto; top: anchor(bottom); left: anchor(left); margin: .5rem 0 0; position-try-fallbacks: flip-inline }
+}
+
+/* Portfolio: client wall, one colour so it sits quietly in either theme */
+
+.clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); align-items: center; gap: 48px 40px; padding: 0; list-style: none }
+.clients li { display: flex; justify-content: center }
+.clients a { text-decoration: none }
+.clients a:hover { background: none }
+.clients svg { display: block; width: 100%; max-width: 150px; height: 64px; fill: var(--fg) }
+:root[data-theme=dark] .clients :is([fill="#000000" i], [fill="#010101" i], [fill="#1E1D1B" i], [fill="#353331" i], [fill="#353534" i]) { fill: var(--fg) }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme=light]) .clients :is([fill="#000000" i], [fill="#010101" i], [fill="#1E1D1B" i], [fill="#353331" i], [fill="#353534" i]) { fill: var(--fg) }
+}
+
+/* Contact */
+
+.contact { padding: 0; list-style: none }
+.contact li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 8px; margin-bottom: 1rem }
+.contact svg { flex: none; width: 1em; height: 1em; fill: var(--fg) }
+.c-linkedin svg { fill: #0a66c2 }
+
+/* Git: contribution calendar */
+
+.calendar { overflow-x: auto }
+.calendar svg { display: block; width: 100%; min-width: 640px; height: auto; fill: var(--muted); font-size: 9px }
+.calendar rect { width: 10px; height: 10px; rx: 2px }
+.calendar i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle }
+figcaption { color: var(--muted); font-size: .8em }
+.l0 { fill: var(--faint); background: var(--faint) }
+.l1 { fill: color-mix(in srgb, var(--heat) 30%, var(--bg)); background: color-mix(in srgb, var(--heat) 30%, var(--bg)) }
+.l2 { fill: color-mix(in srgb, var(--heat) 55%, var(--bg)); background: color-mix(in srgb, var(--heat) 55%, var(--bg)) }
+.l3 { fill: color-mix(in srgb, var(--heat) 80%, var(--bg)); background: color-mix(in srgb, var(--heat) 80%, var(--bg)) }
+.l4 { fill: var(--heat); background: var(--heat) }
+
+/* Error pages */
+
+.jelly { margin: 0 0 2rem; padding: 0; border: 0; color: var(--accent); font-size: 1.1em; line-height: 1.25 }
+
+/* Footer */
+
+footer { padding-block: 86px; color: var(--muted); font-size: .85em }
+footer p { margin: 0 0 .25rem }
+
+/* Stroked icons (mail) */
+
+svg[fill=none] { fill: none; stroke: currentColor }
+.contact svg[fill=none] { fill: none; stroke: var(--fg) }
+
+@media (max-width: 560px) {
+	html { font-size: 16px }
+	header { padding-block: 56px }
+	h2 { margin-top: 56px }
+	footer { padding-block: 56px }
+	.bar .wrap { justify-content: center }
+	.links { justify-content: center; gap: 0 1rem }
+	.posts li { flex-direction: column; gap: 0; padding-block: .4rem }
+	.pager { flex-direction: column }
+	.pager a { max-width: none }
+	.pager [rel=next] { margin-left: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition: none !important }
+}
+
+@media print {
+	.bar, .pager, #theme, .stats { display: none }
+	html { background: #fff; color: #000; font-size: 11pt }
+	header { padding-block: 0 1rem }
+	a { border: 0 }
+	main a[href^="http"]::after { content: " (" attr(href) ")"; color: #555; font-size: .8em }
+	footer::after { display: block; margin-top: 1rem; content: "Printed from sush.us. Paper - the original offline mode. Thanks for keeping it."; font-style: italic }
+}

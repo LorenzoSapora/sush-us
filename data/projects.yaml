@@ -1,0 +1,16 @@
+# Curated public projects for the Portfolio page, in display order.
+# repo is the name under github_user. Stars, language and (if left blank)
+# the description are filled in from GitHub at build time.
+- repo: bad-asn-list
+- repo: syslog_reporter
+  description: Use LLMs to read and summarise Linux syslogs.
+- repo: laravel-env-improved
+- repo: laravel-env-check
+- repo: medialibrary-gcs-url-generator
+- repo: medialibrary-custom-path-generator
+- repo: nova-action-button
+  description: A Laravel Nova field that runs an Action from a button.
+- repo: jekyll-html5-youtube
+  description: Jekyll plugin to embed YouTube videos without iframes. Powered this site for years.
+- repo: sush-us
+  description: This website. Go, markdown, and very few bytes.

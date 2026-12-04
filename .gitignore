@@ -1,14 +1,18 @@
-## Local
-sush-us.sublime-workspace
-sush-us.sublime-project
-_data/gitlab.sh
+# Build output (served by nginx) and the in-progress/previous swaps
+/public/
+/public.next/
+/public.old/
 
-## General
-public
-vendor
-_data/git/*
-_data/config/*
-_data/archive/*
-_data/tmp/*
-.sass-cache/
-.jekyll-metadata
+# Last known GitHub/mirror data, so offline or failed builds keep their numbers
+/.cache/
+
+# The compiled generator (deploy.sh builds it on the server)
+/bin/
+
+# Editors
+*.sublime-workspace
+*.sublime-project
+.DS_Store
+
+# Server-only secrets: GITHUB_TOKEN, SUSH_SIGN_KEY
+/.env

@@ -1,33 +1,54 @@
-# Sush.us
+# sush.us
 
-[![master status](https://git.knowbl.co/web/sush/sush-us/badges/master/pipeline.svg)](https://git.knowbl.co/web/sush/sush-us/commits/master) [![dev status](https://git.knowbl.co/web/sush/sush-us/badges/dev/pipeline.svg)](https://git.knowbl.co/web/sush/sush-us/commits/dev)
+The personal site of Lorenzo Sapora: **[https://sush.us](https://sush.us)**. An Experiment in Development, since 2010.
 
-Personal blog [https://sush.us/](https://sush.us/). Updated rarely.
+Hand-written HTML and CSS, one small inline script, a strict Content-Security-Policy,
+no trackers, no cookies. Built by a small Go program from plain markdown, and rebuilt
+daily so nothing on it quietly goes stale again.
 
-## Install
+## Quick start
 
-This blog runs on [Jekyll](https://jekyllrb.com). Check out [their installation guides](https://jekyll.com/docs/installation), if you're unsure if you have Ruby/Jekyll already installed on your machine.
+Requires Go 1.23+.
 
-#### Requirements
-
-- Git
-- Ruby
-- Ruby gems
-
-#### Requirement check
-
-```
-git --version
-ruby -v
-gem -v
+```sh
+make serve                         # http://localhost:8080, rebuilds as you edit
+                                   # (in a container: make serve ADDR=0.0.0.0:8080)
+go run ./cmd/sush build            # writes public/
+go run ./cmd/sush build -offline   # no network: use cached GitHub numbers
+go run ./cmd/sush build -drafts    # include draft posts
+go test ./...                      # builds the whole site and checks every URL
 ```
 
-## Contributing/Issues
+Try `curl localhost:8080` too.
 
-If you have an issue, or want to contribute, please use [gitlab.com](https://gitlab.com/lorenzosapora/sush-us).
+## Layout
 
-## Canonical source
+```
+cmd/sush/          the CLI (build, serve)
+internal/site/     the generator: content, markers, GitHub data, feeds
+content/pages/     pages as markdown (about.md → /about/)
+content/log/       posts, YYYY-MM-DD-slug.md → /log/slug/
+data/              site settings, skills, clients, projects, mirrors (YAML)
+templates/         base.html and the partials markers render
+assets/            style.css and site.js (inlined), icons/ and clients/ SVGs
+static/            copied as-is: downloads in get/, PGP key, favicons, robots.txt
+deploy/            Ploi deploy + daily rebuild scripts, nginx config
+docs/              how it all works
+```
 
-[![Personal mirror](https://img.shields.io/badge/mirror-personal-E04432.svg)](https://git.knowbl.co/web/sush/sush-us) [![Bitbucket mirror](https://img.shields.io/badge/mirror-BitBucket-2684ff.svg)](https://bitbucket.org/lorenzosapora/sush-us/src/master/) [![Gitlab mirror](https://img.shields.io/badge/mirror-Gitlab-E04432.svg)](https://gitlab.com/LorenzoSapora/sush-us) [![Github mirror](https://img.shields.io/badge/mirror-Github-000000.svg)](https://github.com/lorenzosapora/sush-us)
+## Docs
 
-The canonical source of [https://sush.us](https://sush.us) is hosted on [https://git.knowbl.co/dev/sush/sush-us/](https://git.knowbl.co/dev/sush/sush-us/).
+- [Architecture](docs/architecture.md): how a build works, markers, data, CSP
+- [Writing content](docs/content.md): posts, pages, front matter, markers
+- [Deploying](docs/deploy.md): Ploi, the daily rebuild, nginx, mirrors, GitHub token
+- [For the curious](docs/easter-eggs.md): everything hidden in plain sight
+- [The Jekyll era](docs/legacy.md): what came before, and why it froze in 2021
+
+## Source and mirrors
+
+GitHub is canonical: [github.com/LorenzoSapora/sush-us](https://github.com/LorenzoSapora/sush-us).
+Issues and pull requests go there. Every push to `master` is mirrored to
+[GitLab](https://gitlab.com/LorenzoSapora/sush-us) and
+[Bitbucket](https://bitbucket.org/lorenzosapora/sush-us).
+
+Every page has an **Edit this page** link to its source file.

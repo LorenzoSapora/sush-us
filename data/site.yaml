@@ -1,0 +1,45 @@
+# Site-wide settings. Everything a page might need to say about the site or
+# its author lives here, so content files stay plain prose.
+
+title: An Experiment in Development
+tagline: The search for speed and power
+description: An experiment in development, with Lorenzo Sapora. Portfolio, log, and open source projects.
+url: https://sush.us
+author: Lorenzo Sapora
+email: lorenzo.sapora@gmail.com
+location: Cumbria, UK
+
+repo: https://github.com/LorenzoSapora/sush-us
+branch: master
+github_user: LorenzoSapora
+
+# Start years, for <!--@since:name--> ("for over 21 years").
+since:
+  dev: 2005      # first paid development work
+  cumbria: 2010  # moved to Cumbria
+  git: 2011      # first used version control
+  site: 2010     # first post on this site
+
+gpg:
+  key: /public.asc
+  fingerprint: 8D6E 8E34 5F55 1AB9 A040  BFDE 98E3 F5B8 8D00 BB92
+
+nav:
+  - { label: Home, href: / }
+  - { label: About, href: /about/ }
+  - { label: Contact, href: /contact/ }
+  - { label: Portfolio, href: /portfolio/ }
+  - { label: Log, href: /log/ }
+
+social:
+  - { label: RSS feed, href: /feed.xml, icon: rss }
+  - { label: X, href: "https://x.com/SudoSushi", icon: x }
+  - { label: LinkedIn, href: "https://www.linkedin.com/in/lorenzo-s-43b77214b/", icon: linkedin }
+  - { label: Git, href: /git/, icon: github }
+
+contact:
+  - { label: Email, href: "mailto:lorenzo.sapora@gmail.com", text: lorenzo.sapora@gmail.com, icon: mail, note: "(PGP welcome, key below)" }
+  - { label: X, href: "https://x.com/SudoSushi", text: "@SudoSushi", icon: x }
+  - { label: LinkedIn, href: "https://www.linkedin.com/in/lorenzo-s-43b77214b/", text: Lorenzo Sapora, icon: linkedin }
+  - { label: GitHub, href: "https://github.com/LorenzoSapora", text: LorenzoSapora, icon: github, note: "(and mirrors)" }
+  - { label: PGP public key, href: /public.asc, text: Public key, icon: key }

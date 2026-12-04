@@ -1,0 +1,30 @@
+# Push master to the GitLab and Bitbucket mirrors (see /git/ on the site).
+# Secrets (Settings → Secrets and variables → Actions):
+#   GITLAB_TOKEN    GitLab personal or project access token, scope write_repository
+#   BITBUCKET_AUTH  "username:api_token" (Atlassian API token with repository write)
+# A mirror without its secret is skipped, not failed.
+name: Mirror
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+      BITBUCKET_AUTH: ${{ secrets.BITBUCKET_AUTH }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: GitLab
+        if: env.GITLAB_TOKEN != ''
+        run: git push --force --tags "https://oauth2:${GITLAB_TOKEN}@gitlab.com/LorenzoSapora/sush-us.git" HEAD:master
+
+      - name: Bitbucket
+        if: env.BITBUCKET_AUTH != ''
+        run: git push --force --tags "https://${BITBUCKET_AUTH}@bitbucket.org/lorenzosapora/sush-us.git" HEAD:master
