@@ -26,6 +26,6 @@ The simple path would be a CMS and a theme. That comes with overhead this site i
 
 ## Misc
 
-I can offer you an [HTML sitemap](/sitemap.html), or perhaps you'd prefer the [XML sitemap](/sitemap.xml)? There's also a [humans.txt](/humans.txt), an [llms.txt](/llms.txt) for the robots, and a [/now](/now/) page.
+I can offer you an [HTML sitemap](/sitemap.html), or perhaps you'd prefer the [XML sitemap](/sitemap.xml)? There's also a [humans.txt](/humans.txt), and an [llms.txt](/llms.txt) for the robots.
 
 Found an exploit or bug? Have a look at [security.txt](/.well-known/security.txt).

@@ -23,7 +23,7 @@ func TestBuild(t *testing.T) {
 	out := filepath.Join(root, "public")
 
 	urls := []string{
-		"/", "/about/", "/contact/", "/portfolio/", "/log/", "/git/", "/now/",
+		"/", "/about/", "/contact/", "/portfolio/", "/log/", "/git/",
 		"/sitemap.html", "/sitemap.xml", "/feed.xml", "/humans.txt", "/robots.txt",
 		"/security.txt", "/.well-known/security.txt", "/public.asc",
 		"/favicon.png", "/favicon.svg", "/llms.txt", "/manifest.txt",
