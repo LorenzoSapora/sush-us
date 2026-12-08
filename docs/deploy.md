@@ -12,7 +12,11 @@ push to master ──► Actions: build check + mirror to GitLab, Bitbucket
 
 ## One-time server setup
 
-All as the `ploi` user unless noted. Site directory assumed `/home/ploi/sush.us`.
+Ploi gives each site its own system user. sush.us runs on su-gepetto as `sush-eptyr`,
+so the site directory is `/home/sush-eptyr/sush.us`. Everything below runs as that
+user unless noted; if the site is ever recreated, Ploi picks a new user name, so
+replace `sush-eptyr` throughout. (term-ops' `playbooks/sush-setup.yml` installs Go,
+checks every step below and prints these values for the current user.)
 
 ### 1. Install Go (as root/sudo)
 
@@ -39,7 +43,7 @@ settings → Fine-grained tokens):
 Then on the server:
 
 ```sh
-cd /home/ploi/sush.us
+cd /home/sush-eptyr/sush.us
 printf 'GITHUB_TOKEN=github_pat_...\n' > .env
 chmod 600 .env
 ```
@@ -57,7 +61,7 @@ Jekyll output directory, so it may already be set.
 Ploi → Site → Repository → Deploy script:
 
 ```sh
-cd /home/ploi/sush.us
+cd /home/sush-eptyr/sush.us
 git pull origin master
 bash deploy/deploy.sh
 ```
@@ -66,11 +70,14 @@ Make sure "Quick deploy" (deploy on push) is on for `master`.
 
 ### 5. Daily rebuild
 
-Ploi → Server → Cron jobs, user `ploi`, frequency custom `0 4 * * *`:
+Ploi → Server → Cron jobs, user `sush-eptyr`, frequency custom `0 2 * * *`:
 
 ```sh
-bash /home/ploi/sush.us/deploy/rebuild.sh >> /home/ploi/sush-rebuild.log 2>&1
+bash /home/sush-eptyr/sush.us/deploy/rebuild.sh >> /home/sush-eptyr/sush-rebuild.log 2>&1
 ```
+
+Ploi writes its cron jobs to `/etc/crontab` (with a user column), not to the user's own
+crontab, so `crontab -l` as `sush-eptyr` shows nothing. That's expected.
 
 ### 6. nginx
 
@@ -91,6 +98,12 @@ curl -s -o /dev/null -w '%{http_code}\n' https://sush.us/glados/ # 418
 ```
 
 ### 7. Cloudflare
+
+sush.us is in the second Cloudflare account. Request the certificate in Ploi with
+**HTTP validation** (DNS/Cloudflare validation off): Ploi's Cloudflare integration uses
+the first account's token and fails with "Unable to determine zone_id for sush.us".
+HTTP validation works while the record is proxied too, because Cloudflare passes
+`/.well-known/acme-challenge/` through. SSL/TLS mode: Full (strict).
 
 The curl edition depends on the `User-Agent`. Cloudflare doesn't cache HTML by
 default, so this works as-is. **If you ever add a "Cache Everything" rule**,
@@ -114,7 +127,7 @@ run, the "last updated" dates on /git/ move from 2018 to today by themselves.
 ## Signed manifests (optional)
 
 Every build writes `/manifest.txt` (SHA-256 of every file). If `.env` sets
-`SUSH_SIGN_KEY=<key id>` and that key is in the `ploi` user's GPG keyring, the
+`SUSH_SIGN_KEY=<key id>` and that key is in `sush-eptyr`'s GPG keyring, the
 build also writes `/manifest.txt.asc`.
 
 Use a **dedicated signing subkey** for this, never the primary key. A web server
@@ -123,7 +136,7 @@ is no place for the key behind your contact page's fingerprint.
 ## Rolling back
 
 ```sh
-cd /home/ploi/sush.us && git checkout <commit> && bash deploy/deploy.sh
+cd /home/sush-eptyr/sush.us && git checkout <commit> && bash deploy/deploy.sh
 ```
 
 Then `git checkout master` before the next deploy.

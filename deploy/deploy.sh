@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build sush.us on the server. Ploi → Site → Repository → Deploy script:
 #
-#     cd /home/ploi/sush.us
+#     cd /home/sush-eptyr/sush.us
 #     git pull origin master
 #     bash deploy/deploy.sh
 #
